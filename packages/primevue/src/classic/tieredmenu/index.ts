@@ -67,7 +67,7 @@ export default {
       "items-center",
 
       // Spacing
-      "py-1",
+      "py-2",
       "px-2",
 
       // Misc
