@@ -109,6 +109,6 @@ export default {
     leaveFromClass: "max-h-[1000px]",
     leaveActiveClass:
       "overflow-hidden [transition:transform_var(--duration-state)_var(--ease-standard),translate_var(--duration-state)_var(--ease-standard),opacity_var(--duration-state)_var(--ease-standard),max-height_450ms_cubic-bezier(0,1,0,1),margin-bottom_var(--duration-surface)]",
-    leaveToClass: "max-h-0 mb-0! opacity-0 translate-y-2/4",
+    leaveToClass: "max-h-0 !mb-0 opacity-0 translate-y-2/4",
   },
 };
