@@ -1,6 +1,6 @@
 [build]
 command = "curl https://mise.run/zsh | sh && mise pnpm:install --frozen-lockfile && mise design-system:build"
-publish = ".vitepress/dist"
+publish = "packages/design-system/.vitepress/dist"
 
 [build.environment]
 MISE_VERSION = "2026.5.7"
