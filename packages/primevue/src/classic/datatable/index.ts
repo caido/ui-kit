@@ -381,33 +381,29 @@ export default {
       leaveToClass: "opacity-0",
     },
   },
-  bodyRow: ({ context, props, parent }) => ({
+  bodyRow: ({ context, props }) => ({
     class: [
       // Color
-      { "bg-surface-selected text-fg-strong": context.selected },
-      {
-        "bg-surface-page text-fg-subtle": !context.selected,
-      },
+      context.selected ? "text-fg-strong" : "text-fg-subtle",
+      context.selected && !context.selectable
+        ? "bg-surface-selected"
+        : "bg-surface-page",
       { "font-bold bg-surface-page z-20": props.frozenRow },
       {
-        "odd:bg-surface-raised odd:text-fg-strong even:bg-surface-page even:text-fg-strong":
-          context.stripedRows && !context.selected,
+        "odd:bg-surface-raised odd:text-fg-strong even:text-fg-strong":
+          context.stripedRows && (!context.selected || context.selectable),
+        "even:bg-surface-subtle": context.stripedRows && context.selectable,
       },
       // State
       {
-        "hover:bg-surface-subtle":
-          (props.selectionMode && !context.selected) ||
-          parent.instance.rowHover,
-      },
-
-      // Transition
-      {
-        "transition duration-200":
-          (props.selectionMode && !context.selected) || props.rowHover,
+        "hover:bg-gradient-to-r hover:from-fg-strong/[0.12] hover:to-fg-strong/[0.12] dark:hover:from-fg-strong/10 dark:hover:to-fg-strong/10":
+          context.selectable && !context.selected,
+        "bg-gradient-to-r from-fg-strong/20 to-fg-strong/20 hover:from-fg-strong/30 hover:to-fg-strong/30 dark:hover:from-fg-strong/[0.28] dark:hover:to-fg-strong/[0.28]":
+          context.selectable && context.selected,
       },
 
       // Misc
-      { "cursor-pointer": props.selectionMode || parent.instance.rowHover },
+      { "cursor-pointer": context.selectable },
     ],
   }),
   rowExpansion: {
